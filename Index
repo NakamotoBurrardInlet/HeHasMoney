@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magna 4DK2HD - Swirl of Creation</title>
+    <style>
+        /* BASE DESIGN & DARK MATTER TUNNEL */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #020205;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* DYNAMIC MATHEMATICAL INPUT CANVAS */
+        #universeCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* STATIC ILLUSION OVERLAY */
+        .static-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 255, 0.03) 2px,
+                rgba(0, 255, 255, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 2;
+            mix-blend-mode: screen;
+        }
+
+        /* UFO & BANNER CONTAINER */
+        #ufo-scene {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: hover 4s ease-in-out infinite alternate;
+        }
+
+        /* CSS ART: UFO */
+        .ufo {
+            position: relative;
+            width: 200px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .ufo-dome {
+            position: absolute;
+            top: 0;
+            left: 50px;
+            width: 100px;
+            height: 50px;
+            background: radial-gradient(circle at 50% 20%, #88ccff, #002244);
+            border-radius: 100px 100px 0 0;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        .ufo-base {
+            position: absolute;
+            bottom: 10px;
+            width: 200px;
+            height: 40px;
+            background: linear-gradient(90deg, #333, #777, #333);
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.8), inset 0 -5px 10px rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .ufo-light {
+            width: 10px;
+            height: 10px;
+            background: #00ffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ffff;
+            animation: pulse-light 1s infinite alternate;
+        }
+        
+        .ufo-light:nth-child(2) { animation-delay: 0.3s; }
+        .ufo-light:nth-child(3) { animation-delay: 0.6s; }
+
+        /* LIME GREEN BANNER */
+        .banner {
+            background-color: limegreen;
+            color: #000;
+            font-weight: 900;
+            font-size: 24px;
+            padding: 10px 20px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 30px limegreen;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 600px;
+            text-align: center;
+        }
+
+        /* ANIMATIONS */
+        @keyframes hover {
+            0% { transform: translate(-50%, -40%); }
+            100% { transform: translate(-50%, -60%); }
+        }
+
+        @keyframes pulse-light {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scroll-banner 10s linear infinite;
+        }
+
+        @keyframes scroll-banner {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="universeCanvas"></canvas>
+    
+    <div class="static-overlay"></div>
+
+    <div id="ufo-scene">
+        <div class="ufo">
+            <div class="ufo-dome"></div>
+            <div class="ufo-base">
+                <div class="ufo-light"></div>
+                <div class="ufo-light"></div>
+                <div class="ufo-light"></div>
+                <div class="ufo-light"></div>
+                <div class="ufo-light"></div>
+            </div>
+        </div>
+        <div class="banner">
+            <div class="marquee-content">
+                HE HAS MONEY HES A GOOD GUY HES A GOOD GUY HES GOT MONEY
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('universeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Resize handler for precise measurements
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let time = 0;
+
+        // The Engine of Creation
+        function animate() {
+            // Dark matter tunnel effect (trails)
+            ctx.fillStyle = 'rgba(2, 2, 5, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+
+            // Electric Compulsive Wavelength Resolver (Background grid waves)
+            ctx.beginPath();
+            for(let i = 0; i < canvas.width; i+=20) {
+                let y = cy + Math.sin((i * 0.01) + time) * 200 * Math.sin(time * 0.5);
+                ctx.lineTo(i, y);
+            }
+            ctx.strokeStyle = 'rgba(70, 0, 150, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Swirl of Creation / Spore of Unknown
+            for(let i = 0; i < 150; i++) {
+                // Energetic chemistry math
+                let angle = time * 3 + (i * 0.1);
+                let radius = (i * 4) + Math.sin(time * 2 + i * 0.05) * 100;
+                
+                let x = cx + Math.cos(angle) * radius;
+                let y = cy + Math.sin(angle) * radius;
+
+                // Color mutation based on wavelength
+                let hue = (time * 40 + i * 2) % 360;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${hue}, 100%, 60%)`;
+                ctx.fill();
+                
+                // Connecting lines for the electric grid structure
+                if (i > 0 && i % 3 === 0) {
+                    let prevAngle = time * 3 + ((i-3) * 0.1);
+                    let prevRadius = ((i-3) * 4) + Math.sin(time * 2 + (i-3) * 0.05) * 100;
+                    let px = cx + Math.cos(prevAngle) * prevRadius;
+                    let py = cy + Math.sin(prevAngle) * prevRadius;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(px, py);
+                    ctx.strokeStyle = `hsla(${hue}, 100%, 60%, 0.4)`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+
+            time += 0.02;
+            requestAnimationFrame(animate);
+        }
+
+        // Ignite the chemistry
+        animate();
+    </script>
+</body>
+</html>
